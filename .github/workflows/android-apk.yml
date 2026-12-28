@@ -35,6 +35,8 @@ jobs:
       - name: Extract Android source
         run: |
           unzip -o CRYPTO_INTELLIGENCE_Android_Source_v1.zip -d .
+          sed -i 's/fun setQuery(value: String)/fun updateQuery(value: String)/; s/vm::setQuery/vm::updateQuery/' app/src/main/java/com/cryptointelligence/MainActivity.kt
+      
           test -f app/build.gradle.kts
           test -f app/src/main/AndroidManifest.xml
       - name: Build APK
